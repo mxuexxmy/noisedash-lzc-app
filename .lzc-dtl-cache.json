@@ -1,0 +1,34 @@
+{
+  "name": "Noisedash",
+  "package": "xyz.mxue.noisedash",
+  "description": "**Noisedash**是一个用于生成环境噪音的自托管 Web 工具。您可以轻松生成和自定义环境噪音，并上传音频样本（例如雨、风、雷）以与您生成的噪音相结合。",
+  "homepage": "https://github.com/kaythomas0/noisedash",
+  "author": "kaythomas0",
+  "app_features": [],
+  "subdomain": "noisedash",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "noisedash_1432_1432": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_noisedash_noisedash_v0.6.13": {
+    "originalImage": "noisedash/noisedash:v0.6.13",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/noisedash/noisedash:ecc925beb05c5587",
+    "timestamp": "2025-03-09T00:57:51.166Z"
+  },
+  "noisedash_volume_db_/var/noisedash/db_action": "emptyDir",
+  "noisedash_volume_/var/noisedash/db_location": "app_data",
+  "noisedash_volume_samples_/var/noisedash/samples_action": "emptyDir",
+  "noisedash_volume_/var/noisedash/samples_location": "app_data",
+  "noisedash_volume_/var/noisedash/config/default.json_action": "emptyDir",
+  "noisedash_volume_/var/noisedash/config/default.json_location": "app_data"
+}

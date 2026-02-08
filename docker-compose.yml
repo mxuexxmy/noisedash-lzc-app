@@ -1,0 +1,14 @@
+services:
+  noisedash:
+    image: noisedash/noisedash:v0.6.13
+    container_name: noisedash
+    ports:
+      - "1432:1432"
+    volumes:
+      - db:/var/noisedash/db
+      - samples:/var/noisedash/samples
+      - ./config/default.json:/var/noisedash/config/default.json
+
+volumes:
+  db:
+  samples:

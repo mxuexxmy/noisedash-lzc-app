@@ -1,0 +1,24 @@
+lzc-sdk-version: "0.1"
+name: Noisedash
+package: xyz.mxue.noisedash
+version: 0.0.1
+description: "**Noisedash**是一个用于生成环境噪音的自托管 Web
+  工具。您可以轻松生成和自定义环境噪音，并上传音频样本（例如雨、风、雷）以与您生成的噪音相结合。"
+homepage: https://github.com/kaythomas0/noisedash
+author: kaythomas0
+application:
+  subdomain: noisedash
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://noisedash.xyz.mxue.noisedash.lzcapp:1432/
+services:
+  noisedash:
+    image: registry.lazycat.cloud/mxuexxmy/noisedash/noisedash:ecc925beb05c5587
+    binds:
+      - /lzcapp/var/db:/var/noisedash/db
+      - /lzcapp/var/samples:/var/noisedash/samples
+      - /lzcapp/var/default.json:/var/noisedash/config/default.json
